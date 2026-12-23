@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Royal Roll — play Ludo in your browser.">
+<title>Royal Roll — Play Ludo</title><link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/royal-roll-192.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./"><span class="crown">♛</span><span><b>ROYAL ROLL</b><small>THE PRIVATE LUDO CLUB</small></span></a><div class="top-actions"><span id="connection" class="save-pill">● Saved on this device</span><button id="installButton" class="outline">Install</button></div></header>
+<main>
+<section id="setup" class="setup panel">
+<div class="eyebrow">WELCOME TO THE CLUB</div><h1>Roll with <em>royalty.</em></h1><p class="muted">A browser-playable Royal Roll prototype. Choose your table and start a match.</p>
+<div class="setup-grid"><label>Players<select id="playerCount"><option value="2">2 players</option><option value="3">3 players</option><option value="4" selected>4 players</option></select></label><label>Mode<select id="mode"><option value="classic">Classic</option><option value="quick">Quick</option></select></label></div>
+<div class="setup-note">This first milestone is local pass-and-play on one device. Online room-code multiplayer is the next backend milestone.</div>
+<button id="newGame" class="gold-button">Start new game <span>→</span></button>
+<button id="resumeGame" class="text-button" hidden>Resume saved game</button>
+</section>
+<section id="game" class="game-layout" hidden>
+<div class="game-heading"><div><div class="eyebrow">ROYAL TABLE</div><h1>Match in <em>progress</em></h1></div><button id="homeButton" class="outline">Exit to lobby</button></div>
+<div class="game-main">
+<div class="board-wrap"><div id="board" class="board" aria-label="Ludo board"></div></div>
+<aside class="game-side panel"><div class="turn-label">CURRENT TURN</div><div id="turnPlayer" class="turn-player">Red</div><div id="dice" class="dice">⚄</div><button id="rollButton" class="gold-button">Roll dice</button><p id="gameMessage" class="message">Roll a six to bring a token out of base.</p><div class="players-list" id="playersList"></div><div class="rules-mini">Tap one of your highlighted tokens after rolling. A six gives another turn. First player to bring all four tokens home wins.</div><button id="newMatch" class="text-button">Start a new match</button></aside>
+</div>
+</section>
+</main>
+<footer>ROYAL ROLL <span>•</span> MADE FOR YOUR CREW</footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="./app.js" defer></script>
+</body></html>
